@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classify Triangles and Quadrilaterals Using Coordinates</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Classify Triangles and Quadrilaterals Using Coordinates</h1>
+            <p class="subtitle">Standard: MA.912.GR.3.2</p>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span class="progress-text" id="progressText">0%</span>
+        </div>
+
+        <!-- Phase Navigation -->
+        <div class="phase-nav">
+            <div class="phase-dot active" data-phase="1">1</div>
+            <div class="phase-dot" data-phase="2">2</div>
+            <div class="phase-dot" data-phase="3">3</div>
+            <div class="phase-dot" data-phase="4">4</div>
+            <div class="phase-dot" data-phase="5">5</div>
+        </div>
+
+        <!-- Phase 1: Introduction -->
+        <div class="content-card active" id="phase1">
+            <div class="phase-header">
+                <span class="phase-number">Phase 1</span>
+                <h2>Introduction</h2>
+            </div>
+
+            <div class="objectives-box">
+                <h3>Learning Objectives</h3>
+                <ul>
+                    <li>Classify triangles as scalene, isosceles, or equilateral using distance formula</li>
+                    <li>Classify triangles as acute, right, or obtuse using slopes or distance</li>
+                    <li>Classify quadrilaterals using properties of sides and angles</li>
+                    <li>Justify classifications using coordinate geometry proofs</li>
+                </ul>
+            </div>
+
+            <div class="intro-content">
+                <h3>Using Coordinate Geometry to Classify Shapes</h3>
+                <p>In coordinate geometry, we can use formulas to precisely measure distances and slopes to classify triangles and quadrilaterals. This gives us a powerful way to prove geometric properties algebraically!</p>
+
+                <div class="key-concepts">
+                    <h3>Essential Formulas</h3>
+                    <div class="concept-grid">
+                        <div class="concept-item">
+                            <h4>Distance Formula</h4>
+                            <p>d = √[(x₂-x₁)² + (y₂-y₁)²]</p>
+                            <small>Find length of any side</small>
+                        </div>
+                        <div class="concept-item">
+                            <h4>Slope Formula</h4>
+                            <p>m = (y₂ - y₁)/(x₂ - x₁)</p>
+                            <small>Determine parallel/perpendicular</small>
+                        </div>
+                        <div class="concept-item">
+                            <h4>Perpendicular Slopes</h4>
+                            <p>m₁ × m₂ = -1</p>
+                            <small>Product of slopes = -1</small>
+                        </div>
+                        <div class="concept-item">
+                            <h4>Parallel Slopes</h4>
+                            <p>m₁ = m₂</p>
+                            <small>Equal slopes = parallel lines</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="classification-section">
+                    <h3>Classifying Triangles by Sides</h3>
+                    <div class="classification-grid">
+                        <div class="classification-item scalene">
+                            <h4>Scalene</h4>
+                            <div class="shape-icon">△</div>
+                            <p>All three sides have <strong>different lengths</strong></p>
+                            <small>AB ≠ BC ≠ AC</small>
+                        </div>
+                        <div class="classification-item isosceles">
+                            <h4>Isosceles</h4>
+                            <div class="shape-icon">△</div>
+                            <p>Exactly <strong>two sides</strong> have equal lengths</p>
+                            <small>AB = AC ≠ BC</small>
+                        </div>
+                        <div class="classification-item equilateral">
+                            <h4>Equilateral</h4>
+                            <div class="shape-icon">△</div>
+                            <p>All three sides have <strong>equal lengths</strong></p>
+                            <small>AB = BC = AC</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="classification-section">
+                    <h3>Classifying Triangles by Angles</h3>
+                    <p class="formula-note">Use the <strong>Converse of Pythagorean Theorem</strong>: Compare c² to a² + b² where c is the longest side</p>
+                    <div class="classification-grid">
+                        <div class="classification-item acute">
+                            <h4>Acute</h4>
+                            <div class="shape-icon">△</div>
+                            <p>All angles are <strong>less than 90°</strong></p>
+                            <small>c² < a² + b²</small>
+                        </div>
+                        <div class="classification-item right">
+                            <h4>Right</h4>
+                            <div class="shape-icon">△</div>
+                            <p>One angle is <strong>exactly 90°</strong></p>
+                            <small>c² = a² + b²</small>
+                        </div>
+                        <div class="classification-item obtuse">
+                            <h4>Obtuse</h4>
+                            <div class="shape-icon">△</div>
+                            <p>One angle is <strong>greater than 90°</strong></p>
+                            <small>c² > a² + b²</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="classification-section">
+                    <h3>Classifying Quadrilaterals</h3>
+                    <p class="formula-note">Use <strong>distance formula</strong> for side lengths and <strong>slope formula</strong> for parallel/perpendicular sides</p>
+                    <div class="quad-grid">
+                        <div class="quad-item">
+                            <h4>Parallelogram</h4>
+                            <p>Both pairs of opposite sides are parallel (equal slopes)</p>
+                        </div>
+                        <div class="quad-item">
+                            <h4>Rectangle</h4>
+                            <p>Parallelogram with 4 right angles (perpendicular adjacent sides)</p>
+                        </div>
+                        <div class="quad-item">
+                            <h4>Rhombus</h4>
+                            <p>Parallelogram with all 4 sides equal (use distance formula)</p>
+                        </div>
+                        <div class="quad-item">
+                            <h4>Square</h4>
+                            <p>Rectangle with all 4 sides equal (rhombus + rectangle)</p>
+                        </div>
+                        <div class="quad-item">
+                            <h4>Trapezoid</h4>
+                            <p>Exactly one pair of parallel sides (one pair of equal slopes)</p>
+                        </div>
+                        <div class="quad-item">
+                            <h4>Isosceles Trapezoid</h4>
+                            <p>Trapezoid with equal non-parallel sides (legs)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <h4>Example: Classifying a Triangle</h4>
+                    <p><strong>Given:</strong> Triangle with vertices A(0, 0), B(4, 0), C(2, 3)</p>
+                    <p><strong>Step 1:</strong> Find side lengths using distance formula:</p>
+                    <p>AB = √[(4-0)² + (0-0)²] = √16 = 4</p>
+                    <p>BC = √[(2-4)² + (3-0)²] = √[4 + 9] = √13 ≈ 3.61</p>
+                    <p>AC = √[(2-0)² + (3-0)²] = √[4 + 9] = √13 ≈ 3.61</p>
+                    <p><strong>Classification by Sides:</strong> BC = AC, so this is an <strong>Isosceles</strong> triangle!</p>
+                    <p><strong>Step 2:</strong> For angle classification, longest side is AB = 4:</p>
+                    <p>AB² = 16, BC² + AC² = 13 + 13 = 26</p>
+                    <p>Since 16 < 26, the triangle is <strong>Acute</strong>!</p>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="printWorksheet()">Print Worksheet</button>
+                <button class="btn btn-primary" onclick="nextPhase()">Continue to Videos</button>
+            </div>
+        </div>
+
+        <!-- Phase 2: Video -->
+        <div class="content-card" id="phase2">
+            <div class="phase-header">
+                <span class="phase-number">Phase 2</span>
+                <h2>Video Lessons</h2>
+            </div>
+
+            <h3 class="video-title">Video 1: The Distance Formula</h3>
+            <div class="video-container">
+                <iframe
+                    src="https://www.youtube.com/embed/nyZuite17Pc"
+                    title="Distance Formula"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="video-notes">
+                <h3>Key Points - Distance Formula</h3>
+                <ul>
+                    <li>The distance formula is derived from the Pythagorean Theorem</li>
+                    <li>d = √[(x₂-x₁)² + (y₂-y₁)²]</li>
+                    <li>Use this to find the length of each side of a triangle or quadrilateral</li>
+                    <li>Compare side lengths to classify triangles as scalene, isosceles, or equilateral</li>
+                </ul>
+            </div>
+
+            <h3 class="video-title">Video 2: Classifying Triangles by Sides and Angles</h3>
+            <div class="video-container">
+                <iframe
+                    src="https://www.youtube.com/embed/Gbke6fTnt-Y"
+                    title="Classifying Triangles"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="video-notes">
+                <h3>Key Points - Triangle Classification</h3>
+                <ul>
+                    <li><strong>By Sides:</strong> Scalene (no equal sides), Isosceles (2 equal), Equilateral (all equal)</li>
+                    <li><strong>By Angles:</strong> Acute (all < 90°), Right (one = 90°), Obtuse (one > 90°)</li>
+                    <li>Use converse of Pythagorean Theorem: compare c² to a² + b²</li>
+                    <li>c² < a² + b² → Acute | c² = a² + b² → Right | c² > a² + b² → Obtuse</li>
+                </ul>
+            </div>
+
+            <h3 class="video-title">Video 3: Quadrilaterals - Types and Properties</h3>
+            <div class="video-container">
+                <iframe
+                    src="https://www.youtube.com/embed/yiREqzDsMP8"
+                    title="Math Antics - Quadrilaterals"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="video-notes">
+                <h3>Key Points - Quadrilateral Classification</h3>
+                <ul>
+                    <li>Use <strong>slope formula</strong> to check if sides are parallel (equal slopes) or perpendicular (slopes multiply to -1)</li>
+                    <li>Use <strong>distance formula</strong> to check if sides are congruent (equal lengths)</li>
+                    <li><strong>Parallelogram:</strong> Both pairs of opposite sides parallel</li>
+                    <li><strong>Rectangle:</strong> Parallelogram with 4 right angles</li>
+                    <li><strong>Rhombus:</strong> Parallelogram with 4 equal sides</li>
+                    <li><strong>Square:</strong> Both rectangle AND rhombus properties</li>
+                </ul>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="prevPhase()">Back</button>
+                <button class="btn btn-primary" onclick="nextPhase()">Continue to Practice</button>
+            </div>
+        </div>
+
+        <!-- Phase 3: Guided Practice -->
+        <div class="content-card" id="phase3">
+            <div class="phase-header">
+                <span class="phase-number">Phase 3</span>
+                <h2>Guided Practice</h2>
+            </div>
+
+            <!-- Exercise 1 -->
+            <div class="exercise-container" id="exercise1">
+                <h3>Exercise 1: Classify Triangle by Sides</h3>
+                <div class="problem-statement">
+                    <p>Triangle ABC has vertices A(0, 0), B(5, 0), and C(5, 5).</p>
+                    <p>Use the distance formula to find side lengths and classify by sides.</p>
+                </div>
+
+                <div class="step-container visible active" id="ex1-step1">
+                    <p class="step-question"><strong>Step 1:</strong> Find AB. What is √[(5-0)² + (0-0)²]?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep1Ex1('correct')">5</button>
+                        <button class="choice-btn" onclick="checkStep1Ex1('wrong1')">25</button>
+                        <button class="choice-btn" onclick="checkStep1Ex1('wrong2')">√50</button>
+                    </div>
+                    <div class="result-badge" id="ex1-result1"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex1-step2">
+                    <p class="step-question"><strong>Step 2:</strong> Find BC = √[(5-5)² + (5-0)²] and AC = √[(5-0)² + (5-0)²]. What are BC and AC?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep2Ex1('correct')">BC = 5, AC = √50</button>
+                        <button class="choice-btn" onclick="checkStep2Ex1('wrong1')">BC = 5, AC = 5</button>
+                        <button class="choice-btn" onclick="checkStep2Ex1('wrong2')">BC = √50, AC = 5</button>
+                    </div>
+                    <div class="result-badge" id="ex1-result2"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex1-step3">
+                    <p class="step-question"><strong>Step 3:</strong> AB = 5, BC = 5, AC = √50 ≈ 7.07. How do we classify this triangle by sides?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep3Ex1('wrong1')">Scalene</button>
+                        <button class="choice-btn" onclick="checkStep3Ex1('correct')">Isosceles</button>
+                        <button class="choice-btn" onclick="checkStep3Ex1('wrong2')">Equilateral</button>
+                    </div>
+                    <div class="result-badge" id="ex1-result3"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex1-step4">
+                    <div class="success-message">
+                        <p><strong>Excellent!</strong> Two sides are equal (AB = BC = 5), so it's Isosceles!</p>
+                        <p>This is also a right triangle since the sides form a right angle at B.</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="completeExercise(1)">Next Exercise</button>
+                </div>
+            </div>
+
+            <!-- Exercise 2 -->
+            <div class="exercise-container" id="exercise2" style="display: none;">
+                <h3>Exercise 2: Classify Triangle by Angles</h3>
+                <div class="problem-statement">
+                    <p>Triangle with sides a = 5, b = 6, c = 8 (c is the longest side).</p>
+                    <p>Use the converse of Pythagorean Theorem to classify by angles.</p>
+                </div>
+
+                <div class="step-container visible active" id="ex2-step1">
+                    <p class="step-question"><strong>Step 1:</strong> Calculate a² + b². What is 5² + 6²?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep1Ex2('wrong1')">30</button>
+                        <button class="choice-btn" onclick="checkStep1Ex2('correct')">61</button>
+                        <button class="choice-btn" onclick="checkStep1Ex2('wrong2')">11</button>
+                    </div>
+                    <div class="result-badge" id="ex2-result1"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex2-step2">
+                    <p class="step-question"><strong>Step 2:</strong> Calculate c². What is 8²?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep2Ex2('correct')">64</button>
+                        <button class="choice-btn" onclick="checkStep2Ex2('wrong1')">16</button>
+                        <button class="choice-btn" onclick="checkStep2Ex2('wrong2')">80</button>
+                    </div>
+                    <div class="result-badge" id="ex2-result2"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex2-step3">
+                    <p class="step-question"><strong>Step 3:</strong> Compare: a² + b² = 61 and c² = 64. Since 64 > 61, the triangle is:</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep3Ex2('wrong1')">Acute</button>
+                        <button class="choice-btn" onclick="checkStep3Ex2('wrong2')">Right</button>
+                        <button class="choice-btn" onclick="checkStep3Ex2('correct')">Obtuse</button>
+                    </div>
+                    <div class="result-badge" id="ex2-result3"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex2-step4">
+                    <div class="success-message">
+                        <p><strong>Great work!</strong> Since c² (64) > a² + b² (61), the triangle is <strong>Obtuse</strong>!</p>
+                        <p>Remember: c² > a² + b² means the largest angle is greater than 90°</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="completeExercise(2)">Next Exercise</button>
+                </div>
+            </div>
+
+            <!-- Exercise 3 -->
+            <div class="exercise-container" id="exercise3" style="display: none;">
+                <h3>Exercise 3: Identify a Parallelogram</h3>
+                <div class="problem-statement">
+                    <p>Quadrilateral ABCD has vertices A(0, 0), B(4, 0), C(5, 3), D(1, 3).</p>
+                    <p>Use slopes to determine if it's a parallelogram.</p>
+                </div>
+
+                <div class="step-container visible active" id="ex3-step1">
+                    <p class="step-question"><strong>Step 1:</strong> Find slope of AB: m = (0-0)/(4-0). What is the slope of AB?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep1Ex3('correct')">0</button>
+                        <button class="choice-btn" onclick="checkStep1Ex3('wrong1')">4</button>
+                        <button class="choice-btn" onclick="checkStep1Ex3('wrong2')">undefined</button>
+                    </div>
+                    <div class="result-badge" id="ex3-result1"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex3-step2">
+                    <p class="step-question"><strong>Step 2:</strong> Slope of DC: m = (3-3)/(5-1) = 0. Slopes of AB and DC are both 0. Are AB and DC parallel?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep2Ex3('correct')">Yes, equal slopes means parallel</button>
+                        <button class="choice-btn" onclick="checkStep2Ex3('wrong1')">No, they're perpendicular</button>
+                        <button class="choice-btn" onclick="checkStep2Ex3('wrong2')">Cannot determine</button>
+                    </div>
+                    <div class="result-badge" id="ex3-result2"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex3-step3">
+                    <p class="step-question"><strong>Step 3:</strong> Slope of AD = (3-0)/(1-0) = 3. Slope of BC = (3-0)/(5-4) = 3. Both pairs of opposite sides are parallel. What type of quadrilateral is ABCD?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep3Ex3('correct')">Parallelogram</button>
+                        <button class="choice-btn" onclick="checkStep3Ex3('wrong1')">Trapezoid</button>
+                        <button class="choice-btn" onclick="checkStep3Ex3('wrong2')">Just a quadrilateral</button>
+                    </div>
+                    <div class="result-badge" id="ex3-result3"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex3-step4">
+                    <div class="success-message">
+                        <p><strong>Perfect!</strong> Both pairs of opposite sides have equal slopes (both parallel)!</p>
+                        <p>AB ∥ DC (both slope 0) and AD ∥ BC (both slope 3) → <strong>Parallelogram</strong></p>
+                    </div>
+                    <button class="btn btn-primary" onclick="completeExercise(3)">Next Exercise</button>
+                </div>
+            </div>
+
+            <!-- Exercise 4 -->
+            <div class="exercise-container" id="exercise4" style="display: none;">
+                <h3>Exercise 4: Is it a Rectangle?</h3>
+                <div class="problem-statement">
+                    <p>Quadrilateral PQRS has vertices P(0, 0), Q(4, 0), R(4, 3), S(0, 3).</p>
+                    <p>Determine if it's a rectangle using slopes.</p>
+                </div>
+
+                <div class="step-container visible active" id="ex4-step1">
+                    <p class="step-question"><strong>Step 1:</strong> Slope of PQ = 0 (horizontal). Slope of QR = (3-0)/(4-4) = 3/0 = undefined (vertical). Are PQ and QR perpendicular?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep1Ex4('correct')">Yes, horizontal ⟂ vertical</button>
+                        <button class="choice-btn" onclick="checkStep1Ex4('wrong1')">No, they're parallel</button>
+                        <button class="choice-btn" onclick="checkStep1Ex4('wrong2')">Cannot determine</button>
+                    </div>
+                    <div class="result-badge" id="ex4-result1"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex4-step2">
+                    <p class="step-question"><strong>Step 2:</strong> All adjacent sides are perpendicular (horizontal or vertical). What property does this give us?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep2Ex4('correct')">4 right angles (90°)</button>
+                        <button class="choice-btn" onclick="checkStep2Ex4('wrong1')">4 equal sides</button>
+                        <button class="choice-btn" onclick="checkStep2Ex4('wrong2')">Parallel sides only</button>
+                    </div>
+                    <div class="result-badge" id="ex4-result2"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex4-step3">
+                    <p class="step-question"><strong>Step 3:</strong> PQ = 4, QR = 3, RS = 4, SP = 3. Opposite sides are equal and all angles are 90°. This quadrilateral is a:</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep3Ex4('correct')">Rectangle</button>
+                        <button class="choice-btn" onclick="checkStep3Ex4('wrong1')">Square</button>
+                        <button class="choice-btn" onclick="checkStep3Ex4('wrong2')">Rhombus</button>
+                    </div>
+                    <div class="result-badge" id="ex4-result3"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex4-step4">
+                    <div class="success-message">
+                        <p><strong>Excellent!</strong> This is a <strong>Rectangle</strong>!</p>
+                        <p>It has 4 right angles and opposite sides equal (4 and 3).</p>
+                        <p>It's NOT a square because all sides aren't equal (4 ≠ 3).</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="completeExercise(4)">Complete Guided Practice</button>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="prevPhase()">Back</button>
+                <button class="btn btn-primary" onclick="nextPhase()" id="phase3Next" disabled>Continue to Independent Practice</button>
+            </div>
+        </div>
+
+        <!-- Phase 4: Independent Practice -->
+        <div class="content-card" id="phase4">
+            <div class="phase-header">
+                <span class="phase-number">Phase 4</span>
+                <h2>Independent Practice</h2>
+            </div>
+
+            <div class="score-display">
+                Score: <span id="independentScore">0</span>/<span id="totalQuestions">20</span>
+            </div>
+
+            <div class="independent-problems">
+                <!-- Problem 1: Distance Formula -->
+                <div class="independent-problem">
+                    <p><strong>1.</strong> Find the distance between A(0, 0) and B(6, 8) using the distance formula:</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(1, 'correct')">10</button>
+                        <button class="choice-btn" onclick="checkIndependent(1, 'wrong1')">14</button>
+                        <button class="choice-btn" onclick="checkIndependent(1, 'wrong2')">100</button>
+                    </div>
+                    <span class="result-inline" id="ind1-result"></span>
+                </div>
+
+                <!-- Problem 2: Triangle Classification by Sides with Coordinates -->
+                <div class="independent-problem">
+                    <p><strong>2.</strong> Triangle ABC has vertices A(0,0), B(4,0), C(2,4). If AB = 4, BC = √20, AC = √20, classify by sides:</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(2, 'wrong1')">Scalene</button>
+                        <button class="choice-btn" onclick="checkIndependent(2, 'correct')">Isosceles</button>
+                        <button class="choice-btn" onclick="checkIndependent(2, 'wrong2')">Equilateral</button>
+                    </div>
+                    <span class="result-inline" id="ind2-result"></span>
+                </div>
+
+                <!-- Problem 3: Slope Formula -->
+                <div class="independent-problem">
+                    <p><strong>3.</strong> Find the slope of the line through P(2, 3) and Q(6, 11): m = (11-3)/(6-2) =</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(3, 'correct')">2</button>
+                        <button class="choice-btn" onclick="checkIndependent(3, 'wrong1')">4</button>
+                        <button class="choice-btn" onclick="checkIndependent(3, 'wrong2')">8</button>
+                    </div>
+                    <span class="result-inline" id="ind3-result"></span>
+                </div>
+
+                <!-- Problem 4: Triangle by Angles -->
+                <div class="independent-problem">
+                    <p><strong>4.</strong> Triangle has sides 5, 12, 13. Since 13² = 169 and 5² + 12² = 169, this triangle is:</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(4, 'wrong1')">Acute</button>
+                        <button class="choice-btn" onclick="checkIndependent(4, 'correct')">Right</button>
+                        <button class="choice-btn" onclick="checkIndependent(4, 'wrong2')">Obtuse</button>
+                    </div>
+                    <span class="result-inline" id="ind4-result"></span>
+                </div>
+
+                <!-- Problem 5: Parallel/Perpendicular -->
+                <div class="independent-problem">
+                    <p><strong>5.</strong> Line AB has slope 3. Line CD has slope 3. These lines are:</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(5, 'correct')">Parallel</button>
+                        <button class="choice-btn" onclick="checkIndependent(5, 'wrong1')">Perpendicular</button>
+                        <button class="choice-btn" onclick="checkIndependent(5, 'wrong2')">Neither</button>
+                    </div>
+                    <span class="result-inline" id="ind5-result"></span>
+                </div>
+
+                <!-- Problem 6: Quadrilateral with Coordinates -->
+                <div class="independent-problem">
+                    <p><strong>6.</strong> Quadrilateral ABCD has A(0,0), B(5,0), C(5,5), D(0,5). All sides = 5 and all angles = 90°. This is a:</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(6, 'wrong1')">Rectangle</button>
+                        <button class="choice-btn" onclick="checkIndependent(6, 'wrong2')">Rhombus</button>
+                        <button class="choice-btn" onclick="checkIndependent(6, 'correct')">Square</button>
+                    </div>
+                    <span class="result-inline" id="ind6-result"></span>
+                </div>
+
+                <!-- Problem 7: Perpendicular Slopes -->
+                <div class="independent-problem">
+                    <p><strong>7.</strong> If line AB has slope 4, what slope must line CD have to be perpendicular to AB?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(7, 'correct')">-1/4</button>
+                        <button class="choice-btn" onclick="checkIndependent(7, 'wrong1')">4</button>
+                        <button class="choice-btn" onclick="checkIndependent(7, 'wrong2')">-4</button>
+                    </div>
+                    <span class="result-inline" id="ind7-result"></span>
+                </div>
+
+                <!-- Problem 8: Triangle by Angles -->
+                <div class="independent-problem">
+                    <p><strong>8.</strong> Triangle has sides 6, 7, 10. Since 10² = 100 and 6² + 7² = 85, and 100 > 85, this triangle is:</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(8, 'wrong1')">Acute</button>
+                        <button class="choice-btn" onclick="checkIndependent(8, 'wrong2')">Right</button>
+                        <button class="choice-btn" onclick="checkIndependent(8, 'correct')">Obtuse</button>
+                    </div>
+                    <span class="result-inline" id="ind8-result"></span>
+                </div>
+
+                <!-- Problem 9: Parallelogram Identification -->
+                <div class="independent-problem">
+                    <p><strong>9.</strong> Quadrilateral has slope of AB = 2, slope of CD = 2, slope of BC = -1, slope of AD = -1. Both pairs of opposite sides are parallel. This is a:</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(9, 'correct')">Parallelogram</button>
+                        <button class="choice-btn" onclick="checkIndependent(9, 'wrong1')">Trapezoid</button>
+                        <button class="choice-btn" onclick="checkIndependent(9, 'wrong2')">Kite</button>
+                    </div>
+                    <span class="result-inline" id="ind9-result"></span>
+                </div>
+
+                <!-- Problem 10: Distance Formula -->
+                <div class="independent-problem">
+                    <p><strong>10.</strong> Find distance between (1, 2) and (4, 6): d = √[(4-1)² + (6-2)²] = √[9 + 16] =</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(10, 'correct')">5</button>
+                        <button class="choice-btn" onclick="checkIndependent(10, 'wrong1')">7</button>
+                        <button class="choice-btn" onclick="checkIndependent(10, 'wrong2')">25</button>
+                    </div>
+                    <span class="result-inline" id="ind10-result"></span>
+                </div>
+
+                <!-- Problem 11: Rectangle vs Square -->
+                <div class="independent-problem">
+                    <p><strong>11.</strong> Quadrilateral has vertices P(0,0), Q(6,0), R(6,4), S(0,4). It has 4 right angles but sides are 6 and 4. This is a:</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(11, 'correct')">Rectangle</button>
+                        <button class="choice-btn" onclick="checkIndependent(11, 'wrong1')">Square</button>
+                        <button class="choice-btn" onclick="checkIndependent(11, 'wrong2')">Rhombus</button>
+                    </div>
+                    <span class="result-inline" id="ind11-result"></span>
+                </div>
+
+                <!-- Problem 12: Triangle Classification -->
+                <div class="independent-problem">
+                    <p><strong>12.</strong> Triangle with vertices at (0,0), (5,0), (5,5). AB = 5, BC = 5, AC = √50. Two sides equal means:</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(12, 'wrong1')">Scalene</button>
+                        <button class="choice-btn" onclick="checkIndependent(12, 'correct')">Isosceles</button>
+                        <button class="choice-btn" onclick="checkIndependent(12, 'wrong2')">Equilateral</button>
+                    </div>
+                    <span class="result-inline" id="ind12-result"></span>
+                </div>
+
+                <!-- Problem 13: Trapezoid Identification -->
+                <div class="independent-problem">
+                    <p><strong>13.</strong> Quadrilateral has slope AB = 0, slope CD = 0, slope BC = 2, slope AD = 3. Only ONE pair of parallel sides. This is a:</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(13, 'correct')">Trapezoid</button>
+                        <button class="choice-btn" onclick="checkIndependent(13, 'wrong1')">Parallelogram</button>
+                        <button class="choice-btn" onclick="checkIndependent(13, 'wrong2')">Rectangle</button>
+                    </div>
+                    <span class="result-inline" id="ind13-result"></span>
+                </div>
+
+                <!-- Problem 14: Triangle by Angles -->
+                <div class="independent-problem">
+                    <p><strong>14.</strong> Triangle has sides 8, 9, 10. Since 10² = 100 and 8² + 9² = 145, and 100 < 145, this triangle is:</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(14, 'correct')">Acute</button>
+                        <button class="choice-btn" onclick="checkIndependent(14, 'wrong1')">Right</button>
+                        <button class="choice-btn" onclick="checkIndependent(14, 'wrong2')">Obtuse</button>
+                    </div>
+                    <span class="result-inline" id="ind14-result"></span>
+                </div>
+
+                <!-- Problem 15: Rhombus Identification -->
+                <div class="independent-problem">
+                    <p><strong>15.</strong> A parallelogram has all 4 sides equal to 5 units, but angles are not 90°. This special parallelogram is a:</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(15, 'wrong1')">Rectangle</button>
+                        <button class="choice-btn" onclick="checkIndependent(15, 'correct')">Rhombus</button>
+                        <button class="choice-btn" onclick="checkIndependent(15, 'wrong2')">Square</button>
+                    </div>
+                    <span class="result-inline" id="ind15-result"></span>
+                </div>
+
+                <!-- Problem 16: Slope Calculation -->
+                <div class="independent-problem">
+                    <p><strong>16.</strong> Points A(0, 4) and B(2, 0). Slope of AB = (0-4)/(2-0) =</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(16, 'correct')">-2</button>
+                        <button class="choice-btn" onclick="checkIndependent(16, 'wrong1')">2</button>
+                        <button class="choice-btn" onclick="checkIndependent(16, 'wrong2')">-1/2</button>
+                    </div>
+                    <span class="result-inline" id="ind16-result"></span>
+                </div>
+
+                <!-- Problem 17: Triangle by Sides -->
+                <div class="independent-problem">
+                    <p><strong>17.</strong> Triangle has sides 3, 5, 7. All three sides are different lengths. By sides, this is:</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(17, 'correct')">Scalene</button>
+                        <button class="choice-btn" onclick="checkIndependent(17, 'wrong1')">Isosceles</button>
+                        <button class="choice-btn" onclick="checkIndependent(17, 'wrong2')">Equilateral</button>
+                    </div>
+                    <span class="result-inline" id="ind17-result"></span>
+                </div>
+
+                <!-- Problem 18: Coordinate Proof Reasoning -->
+                <div class="independent-problem">
+                    <p><strong>18.</strong> To prove a quadrilateral is a RECTANGLE using coordinates, you must show:</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(18, 'wrong1')">All 4 sides equal</button>
+                        <button class="choice-btn" onclick="checkIndependent(18, 'correct')">4 right angles (perpendicular adjacent sides)</button>
+                        <button class="choice-btn" onclick="checkIndependent(18, 'wrong2')">Only opposite sides parallel</button>
+                    </div>
+                    <span class="result-inline" id="ind18-result"></span>
+                </div>
+
+                <!-- Problem 19: Perpendicular Check -->
+                <div class="independent-problem">
+                    <p><strong>19.</strong> Line 1 has slope 2/3. Line 2 has slope -3/2. Since (2/3) × (-3/2) = -1, the lines are:</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(19, 'wrong1')">Parallel</button>
+                        <button class="choice-btn" onclick="checkIndependent(19, 'correct')">Perpendicular</button>
+                        <button class="choice-btn" onclick="checkIndependent(19, 'wrong2')">Neither</button>
+                    </div>
+                    <span class="result-inline" id="ind19-result"></span>
+                </div>
+
+                <!-- Problem 20: Square Identification -->
+                <div class="independent-problem">
+                    <p><strong>20.</strong> A quadrilateral has 4 equal sides AND 4 right angles. This is both a rectangle and a rhombus, so it must be a:</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkIndependent(20, 'correct')">Square</button>
+                        <button class="choice-btn" onclick="checkIndependent(20, 'wrong1')">Parallelogram</button>
+                        <button class="choice-btn" onclick="checkIndependent(20, 'wrong2')">Trapezoid</button>
+                    </div>
+                    <span class="result-inline" id="ind20-result"></span>
+                </div>
+            </div>
+
+            <div class="final-score" id="finalScore" style="display: none;">
+                <h3>Practice Complete!</h3>
+                <p>Your Score: <span id="finalScoreNumber"></span></p>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="prevPhase()">Back</button>
+                <button class="btn btn-primary" onclick="nextPhase()" id="phase4Next" disabled>View Results</button>
+            </div>
+        </div>
+
+        <!-- Phase 5: Completion -->
+        <div class="content-card" id="phase5">
+            <div class="phase-header">
+                <span class="phase-number">Phase 5</span>
+                <h2>Lesson Complete!</h2>
+            </div>
+
+            <div class="completion-content">
+                <div class="trophy-icon">&#x1F4D0;</div>
+                <h3>Congratulations!</h3>
+                <p>You've completed the Classify Triangles and Quadrilaterals lesson.</p>
+
+                <div class="final-results">
+                    <div class="result-item">
+                        <span>Guided Practice:</span>
+                        <span>4/4 Exercises</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Independent Practice:</span>
+                        <span id="finalIndScore">0/20</span>
+                    </div>
+                    <div class="result-item total">
+                        <span>Overall Score:</span>
+                        <span id="overallScore">0/24</span>
+                    </div>
+                </div>
+
+                <div class="key-takeaways">
+                    <h4>Key Takeaways</h4>
+                    <ul>
+                        <li><strong>Distance Formula:</strong> d = √[(x₂-x₁)² + (y₂-y₁)²] to find side lengths</li>
+                        <li><strong>Triangle by Sides:</strong> Scalene (0 equal), Isosceles (2 equal), Equilateral (3 equal)</li>
+                        <li><strong>Triangle by Angles:</strong> Compare c² to a² + b²: Less = Acute, Equal = Right, Greater = Obtuse</li>
+                        <li><strong>Slope Formula:</strong> m = (y₂-y₁)/(x₂-x₁) for parallel/perpendicular tests</li>
+                        <li><strong>Parallel lines:</strong> Same slope | <strong>Perpendicular:</strong> m₁ × m₂ = -1</li>
+                        <li><strong>Quadrilaterals:</strong> Use slopes for parallel sides, distance for equal sides</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="prevPhase()">Back</button>
+                <button class="btn btn-secondary" onclick="printResults()">Print Results</button>
+                <button class="btn btn-primary" onclick="restartLesson()">Restart Lesson</button>
+            </div>
+        </div>
+
+        <!-- Print Results Section (Hidden) -->
+        <div class="print-only" id="printResults">
+            <h1>Classify Triangles and Quadrilaterals - Results</h1>
+            <p><strong>Standard:</strong> MA.912.GR.3.2</p>
+            <h2>Independent Practice Results</h2>
+            <div id="printIndependentResults"></div>
+            <div class="print-summary">
+                <p><strong>Final Score:</strong> <span id="printFinalScore"></span></p>
+                <p><strong>Percentage:</strong> <span id="printPercentage"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
